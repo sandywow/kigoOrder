@@ -5,7 +5,7 @@ const menuData = {
       nameJp: "錫蘭紅茶．鮮奶．綿密奶泡．焦糖脆餅",
       desc: "☁️現泡錫蘭茶需要時間，請稍待…\n\n以時間醞釀茶香\n搭配焦糖脆餅的酥甜香氣\n誰說這不是一種在雲朵上的香醇享受呢(๑´༥`๑)〜♪♬",
       price: "NT$160",
-      tag: null,
+      tag: "新作登場",
       image: "src/latte PICTURE-09.webp",
       emoji: null,
       temp: "hot",
@@ -66,7 +66,7 @@ const menuData = {
       image: null,
       emoji: null,
       temp: "both",
-      soldOut: true
+      soldOut: false
     },
     {
       name: "沁涼青檸咖啡",
@@ -141,7 +141,7 @@ const menuData = {
       nameJp: "錫蘭紅茶．鮮奶．綿密奶泡．焦糖脆餅",
       desc: "☁️現泡錫蘭茶需要時間，請稍待…\n\n以時間醞釀茶香\n搭配焦糖脆餅的酥甜香氣\n誰說這不是一種在雲朵上的香醇享受呢(๑´༥`๑)〜♪♬",
       price: "NT$160",
-      tag: null,
+      tag: "新作登場",
       image: "src/latte PICTURE-09.webp",
       emoji: null,
       temp: "hot",
@@ -169,7 +169,7 @@ const menuData = {
       image: null,
       emoji: null,
       temp: "iced",
-      soldOut: true
+      soldOut: false
     },
     {
       name: "接骨木檸檬泡泡",
@@ -290,7 +290,7 @@ const menuData = {
       nameJp: "內含黃金地瓜、雞蛋｜無麩質",
       desc: "切下一塊金黃\n今天就吃這個吧",
       price: "NT$160",
-      tag: "新品嚐鮮.ᐟ.ᐟ",
+      tag: null,
       image: "src/GOLDEN PICTURE-06.webp",
       emoji: null,
       temp: null,
@@ -316,7 +316,7 @@ const menuData = {
       image: null,
       emoji: null,
       temp: null,
-      soldOut: true
+      soldOut: false
     }
   ]
 };

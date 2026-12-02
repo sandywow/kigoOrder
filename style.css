@@ -872,6 +872,22 @@ body::before {
       repeat-x left bottom / 90px 15px,
     linear-gradient(135deg, #3A2350, #1E1229);
 }
+/* 雲朵標籤（js/menu.js 的 itemTagHtml，品名有「雲朵」的品項）：
+   一樣是膠囊形，改成藍底、白字，字前面一朵白色小雲（.tag-cloud-icon）。
+   藍色比之前的淡藍深一點，白字在手機上才看得清楚。 */
+.item-tag.item-tag-cloud {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #86A9CF;
+  border-color: #86A9CF;
+  color: #FFFFFF;
+}
+.tag-cloud-icon {
+  width: 13px;
+  height: 9px;
+  flex-shrink: 0;
+}
 .tag-pumpkin {
   width: 11px;
   height: 11px;

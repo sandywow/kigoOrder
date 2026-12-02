@@ -342,10 +342,19 @@ const TAG_PUMPKIN_ICON = '<svg class="tag-pumpkin" viewBox="0 0 16 16" aria-hidd
   '<ellipse cx="11" cy="10" rx="3.6" ry="4.4" fill="#D9641E"/>' +
   '<ellipse cx="8" cy="10" rx="3.3" ry="4.8" fill="#F28A2E"/></svg>';
 
-function itemTagHtml(text) {
-  if (!HALLOWEEN_TAG.test(text)) return `<span class="item-tag">${text}</span>`;
-  const label = text.replace(/🎃/g, '').trim();
-  return `<span class="item-tag item-tag-halloween">${TAG_PUMPKIN_ICON}${label}</span>`;
+/* 雲朵標籤：品名裡有「雲朵」的品項（雲朵琥珀歐蕾），它的標籤改成白底淡藍框、字前面一朵小雲
+   （樣式在 style.css 的 .item-tag-cloud）。看的是品名不是標籤字，所以標籤欄打什麼字都會套用。 */
+const CLOUD_ITEM = /雲朵/;
+const TAG_CLOUD_ICON = '<svg class="tag-cloud-icon" viewBox="0 0 26 17" aria-hidden="true">' +
+  '<path d="M6.5 16.5h13a5.5 5.5 0 0 0 .6-11A7 7 0 0 0 7 4.7 6 6 0 0 0 6.5 16.5z" fill="#FFFFFF"/></svg>';
+
+function itemTagHtml(text, item) {
+  if (HALLOWEEN_TAG.test(text)) {
+    const label = text.replace(/🎃/g, '').trim();
+    return `<span class="item-tag item-tag-halloween">${TAG_PUMPKIN_ICON}${label}</span>`;
+  }
+  if (item && CLOUD_ITEM.test(item.name || '')) return `<span class="item-tag item-tag-cloud">${TAG_CLOUD_ICON}${text}</span>`;
+  return `<span class="item-tag">${text}</span>`;
 }
 
 // 沒設定溫度的品項（以及分類把冰熱顯示關掉時）不會有圖示 ——
@@ -396,7 +405,7 @@ function renderSection(category) {
       .split(/[,，、]/)
       .map(s => s.trim())
       .filter(Boolean)
-      .map(itemTagHtml)
+      .map(text => itemTagHtml(text, item))
       .join('');
     const soldOutHtml = item.soldOut ? `<span class="item-tag item-tag-soldout">售完</span>` : '';
     // 標籤一律自己一行，排在品名底下 —— 品名長短不一時才不會忽上忽下
