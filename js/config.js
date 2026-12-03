@@ -10,17 +10,6 @@ const menuData = {
       emoji: null,
       temp: "hot",
       soldOut: false
-    },
-    {
-      name: "微醺隨想",
-      nameJp: "店家特調・風味隨想",
-      desc: "獻給想放鬆一下的你\n帶有酒精的微醺時光🍸",
-      price: "NT$250",
-      tag: null,
-      image: "src/WINE-PICTURE.webp",
-      emoji: null,
-      temp: null,
-      soldOut: false
     }
   ],
   coffee: [
