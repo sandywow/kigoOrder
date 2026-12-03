@@ -687,9 +687,25 @@ function addToCart(cat, idx) {
   openAddToCartModal(cat, idx);
 }
 
+/* 點餐用的溫度。分類若把冰熱顯示關掉（例如季節推薦），試算表送來的品項就不帶 temp，
+   但同一個商品在別的分類（例如茶飲）可能有設「熱」。不補的話，從季節推薦點的會變成
+   「沒溫度」、從茶飲點的是「熱」，購物車就拆成兩筆，店家也看不到該做熱的。
+   所以自己沒有溫度時，去其他分類找同一個商品（品名＋價格，同 cartItemKey）借它的溫度。 */
+function orderTemp(item) {
+  if (!item) return null;
+  if (item.temp) return item.temp;
+  const key = cartItemKey(item);
+  for (const cat in menuData) {
+    const twin = (menuData[cat] || []).find(it => it && it.temp && cartItemKey(it) === key);
+    if (twin) return twin.temp;
+  }
+  return null;
+}
+
 function openAddToCartModal(cat, idx) {
   const item = (menuData[cat] || [])[idx];
   if (!item) return;
+  const temp = orderTemp(item);
   pendingCartSelection = { cat, idx, qty: 1 };
   const modal = document.getElementById('item-option-modal');
   const backdrop = document.getElementById('item-option-backdrop');
@@ -704,7 +720,7 @@ function openAddToCartModal(cat, idx) {
   quantityInput.value = 1;
   updateModalTotal();
 
-  if (item.temp === 'both') {
+  if (temp === 'both') {
     pickerContainer.innerHTML = `
       <div class="option-row">
         <div class="option-field-label">溫度<span class="required-mark">＊</span></div>
@@ -713,8 +729,8 @@ function openAddToCartModal(cat, idx) {
           <label><input type="radio" name="modal-temp" value="iced"> 冰</label>
         </div>
       </div>`;
-  } else if (item.temp === 'hot' || item.temp === 'iced') {
-    const label = item.temp === 'hot' ? '熱' : '冰';
+  } else if (temp === 'hot' || temp === 'iced') {
+    const label = temp === 'hot' ? '熱' : '冰';
     pickerContainer.innerHTML = `
       <div class="option-row">
         <div class="option-field-label">溫度</div>
@@ -793,12 +809,13 @@ function confirmAddToCart() {
   if (qty > MAX_ITEM_QTY) qty = MAX_ITEM_QTY;
 
   let temp = null;
-  if (item.temp === 'both') {
+  const itemTemp = orderTemp(item);   // 分類沒顯示冰熱時，借同商品在其他分類的溫度
+  if (itemTemp === 'both') {
     const selected = document.querySelector('input[name="modal-temp"]:checked');
     if (!selected) { showToast('請選擇溫度'); return; }
     temp = selected.value;
-  } else if (item.temp === 'hot' || item.temp === 'iced') {
-    temp = item.temp;
+  } else if (itemTemp === 'hot' || itemTemp === 'iced') {
+    temp = itemTemp;
   }
 
   // 同一品項可能同時出現在好幾個分類（例如季節限定＋甜點），
