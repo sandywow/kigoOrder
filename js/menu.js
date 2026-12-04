@@ -21,6 +21,11 @@
       Object.keys(c.menuData).forEach(function(k) { menuData[k] = c.menuData[k]; });
     if (c.landingData)   Object.keys(c.landingData).forEach(function(k) {
       if (remoteLanding[k]) return;
+      // 海報只看 config.js 跟試算表，後台存的不用。
+      // 開過後台的裝置（例如店裡的平板）會留著當時的海報（曾經是萬聖節那張），
+      // 套上去的話 menu-api.js 以為畫面上是 config.js 的海報，試算表回來比對「沒變」就不重畫，
+      // 舊海報就一直卡著。
+      if (k === 'bannerImages') return;
       if (c.landingData[k] !== null) landingData[k] = c.landingData[k];
     });
     if (c.tabs && !remote.tabs)          { tabs.length = 0; c.tabs.forEach(function(t) { tabs.push(t); }); }
