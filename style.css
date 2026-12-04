@@ -595,6 +595,16 @@ body::before {
   padding-bottom: 20px;
 }
 
+/* iPhone / iPad 的 Safari：新版的網址列是「浮在網頁上面」的，
+   而首頁、菜單頁都是自己捲動的框（.page，貼滿整個螢幕），框的最底下一截就躲在網址列後面。
+   滑到底時，首頁的「今日菜單」、菜單頁最後一個品項會被網址列蓋住，又滑不上來。
+   所以只在 iOS 上（-webkit-touch-callout 只有 iOS 的瀏覽器認得）把底部多留一段空白，
+   讓最後的東西可以滑到網址列上方。電腦、Android 不受影響。 */
+@supports (-webkit-touch-callout: none) {
+  #landing   { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  #menu-page { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+}
+
 /* Menu header */
 .menu-header {
   padding: 18px 24px 0;
