@@ -35,7 +35,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400&family=DM+Serif+Display:ital@0;1&family=Allura&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261204a">
+  <link rel="stylesheet" href="style.css?v=20261204f">
 </head>
 <body>
 
@@ -110,10 +110,13 @@
   </div>
 
   <!-- CTA -->
+  <!-- 左邊：MENU 小標＋提示字（MENU 是提示字的 ::before，兩個是同一塊）；右邊：今日菜單圓章。
+       兩塊都能點進菜單，中間的空白不行。
+       提示字寫在圓章前面：畫面位置由 CSS 的 grid 決定，跟這裡的順序無關；
+       寫在前面是為了讓 CSS 做得到「摸到提示字時，右邊圓章跟著變深」。 -->
   <div class="cta-wrapper">
-    <button class="btn-menu" id="cta-btn" onclick="showMenu()"></button>
-    <!-- 提示字也能點：第一次來的客人常常直接點這行字，點了一樣進菜單 -->
     <span class="btn-hint" id="cta-hint" onclick="showMenu()"></span>
+    <button class="btn-menu" id="cta-btn" onclick="showMenu()"></button>
   </div>
 
   <footer class="landing-footer" id="landing-footer">
@@ -292,7 +295,7 @@
 </svg>
 <!-- ?v= 是版本號：改過這幾個檔案就把日期改掉，手機才不會拿快取裡的舊檔，
      跟新的 index.html 或新的 Apps Script 對不起來（例如看不懂「售完」的回覆） -->
-<script src="js/config.js?v=20261203a"></script>
+<script src="js/config.js?v=20261204a"></script>
 <script src="js/menu-api.js?v=20261109c"></script>
 <script src="js/menu.js?v=20261204a"></script>
 <!-- Cart UI -->

@@ -373,29 +373,28 @@ body::before {
 
    弱化了底色就得靠其他東西撐住可點擊感：夠大的可點面積（整塊 56px 以上）、
    按下去的底色變化、以及框線在 hover / active 時轉成焦糖色。 */
+/* 不要整塊置中對稱：分成左右兩欄 ——
+     M  E  N  U                ← 小標，撐開到跟下面的字一樣寬
+     點擊瀏覽全品項→   （今）（日）（菜）（單）
+   左欄靠左、右欄（圓章）靠右，兩欄垂直置中。
+   MENU 是 .btn-hint 的 ::before，所以 MENU 跟提示字是同一個可以點的區塊，
+   點 MENU、點提示字、點圓章都會進菜單；中間的空白不會。 */
 .cta-wrapper {
-  padding: 20px 20px 34px;   /* 下緣跟頁首上方的 34px 對齊 */
-  display: flex;
-  flex-direction: column;
+  padding: 20px 24px 34px;   /* 下緣跟頁首上方的 34px 對齊；左右跟頁尾同寬 */
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas: "hint stamps";
+  justify-content: space-between;
   align-items: center;
-  gap: 9px;
+  column-gap: 16px;
   animation: fadeUp 1s 0.6s ease both;
-}
-
-/* 極小的英文標。純裝飾，所以放在 CSS 的 ::before，不佔語意 */
-.cta-wrapper::before {
-  content: 'MENU';
-  font-family: 'DM Serif Display', serif;
-  font-size: 12px;
-  letter-spacing: 0.55em;
-  text-indent: 0.55em;
-  color: var(--caramel-lt);
 }
 
 /* 每個字各自一個小圓框（像四枚壓印的小章）。整條色塊換成四個圓，
    底色還是頁面自己的紙色，只是被切成四塊 —— 比一整條更輕、也更有手作感。
    字是 JS 拆開包成 .btn-menu-char 的（見 menu.js 的 setCtaButton）。 */
 .btn-menu {
+  grid-area: stamps;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -445,23 +444,43 @@ body::before {
 /* 標題中間若有空格，不套圈、只留一點間隔 */
 .btn-menu-gap { width: 0.35em; }
 
+/* 摸到左邊的 MENU／提示字也算是要進菜單，圓章跟著變深 */
 .btn-menu:hover .btn-menu-char,
 .btn-menu:focus-visible .btn-menu-char,
-.btn-menu:active .btn-menu-char {
+.btn-menu:active .btn-menu-char,
+.btn-hint:hover ~ .btn-menu .btn-menu-char {
   background: #7E6049;   /* 同樣降飽和的深一階 */
   border-color: #7E6049;
   color: var(--cream);
 }
 
-/* 「瀏覽全品項⤴︎」：靜態的說明文字（會動的是上面的圓章）；
-   第一次來的客人常常直接點這行字，所以點它也能進菜單 */
+/* 「點擊瀏覽全品項→」：靜態的說明文字（會動的是右邊的圓章）；
+   第一次來的客人常常直接點這行字（或上面的 MENU），所以點它也能進菜單 */
 .btn-hint {
+  grid-area: hint;
   font-family: 'Noto Serif TC', serif;
   font-size: 12px;
   color: var(--ink-faint);
   letter-spacing: 0.22em;
-  text-indent: 0.22em;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* MENU 小標：放在提示字上面一行，左右撐滿到跟提示字一樣寬。
+   字母之間用空格隔開，再用 text-align-last: justify 把空格平均拉開，
+   提示字改長改短，MENU 都會自動對齊。
+   右邊留 0.22em：提示字每個字後面都有 0.22em 字距（最後一個字也有），
+   看起來的右緣比框內縮這麼多，MENU 的 U 才會跟最後一個字切齊。 */
+.btn-hint::before {
+  content: 'M E N U';
+  display: block;
+  margin-bottom: 4px;
+  padding-right: 0.22em;
+  text-align: justify;
+  text-align-last: justify;
+  letter-spacing: 0;
+  font-family: 'DM Serif Display', serif;
+  line-height: 1.4;
+  color: var(--caramel-lt);
 }
 
 /* Decorative footer elements */
