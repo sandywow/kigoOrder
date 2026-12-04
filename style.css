@@ -1071,6 +1071,16 @@ body::before {
   cursor: pointer;
 }
 .cart-button svg { width: 24px; height: 24px; }
+/* 首頁＋購物車是空的時候藏起來（js/menu.js 的 syncCartButton）。
+   用淡出＋往下滑一點，不要「啪」一下消失；藏起來時也點不到 */
+.cart-button {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.cart-button.cart-button-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
 /* 件數小圓點：跟點餐紀錄的筆數同一款（見 .history-fab-count） */
 .cart-count[hidden] { display: none; }
 /* 加入購物車時跳一下（js/menu.js bumpCartCount） */

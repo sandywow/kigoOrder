@@ -857,7 +857,30 @@ function closeCart() { cartNotice = false; document.getElementById('cart-drawer'
 const TRASH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg>`;
 
+/* 首頁＋購物車是空的 → 藏起購物車按鈕。
+   首頁唯一要客人做的事是點「今日菜單」，實心焦糖色的購物車太搶眼，
+   第一次來的客人點了也只會看到空清單；而且圓章在右邊，滑到底時兩個會靠得很近。
+   購物車有東西就一定顯示（客人點到一半回首頁，才不會以為點的東西不見了）。菜單頁一律顯示。
+   購物車內容變了會走 renderCart，換頁由下面的 MutationObserver 盯著 #landing。 */
+function syncCartButton() {
+  const btn = document.getElementById('cart-button');
+  const landing = document.getElementById('landing');
+  if (!btn || !landing) return;
+  const hide = landing.classList.contains('visible') && cart.length === 0;
+  btn.classList.toggle('cart-button-hidden', hide);
+  btn.setAttribute('aria-hidden', hide ? 'true' : 'false');
+  btn.tabIndex = hide ? -1 : 0;
+}
+document.addEventListener('DOMContentLoaded', () => {
+  syncCartButton();
+  const landing = document.getElementById('landing');
+  if (landing && typeof MutationObserver === 'function') {
+    new MutationObserver(syncCartButton).observe(landing, { attributes: true, attributeFilter: ['class'] });
+  }
+});
+
 function renderCart() {
+  syncCartButton();
   const wrap = document.getElementById('cart-items');
   const countEl = document.getElementById('cart-count');
   const totalEl = document.getElementById('cart-total');
