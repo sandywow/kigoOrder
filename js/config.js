@@ -155,7 +155,7 @@ const menuData = {
       desc: null,
       price: "NT$180",
       tag: null,
-      image: null,
+      image: "src/rose PICTURE-10.webp",
       emoji: null,
       temp: "iced",
       soldOut: false
@@ -196,6 +196,30 @@ const menuData = {
       soldOut: false
     }
   ],
+  light: [
+    {
+      name: "浮生花事",
+      nameJp: "薯泥．蛋．沙拉",
+      desc: "一天的忙碌過後，來口清爽無負擔的薯泥\n卸下防備，偷得浮生半日閒",
+      price: "NT$80",
+      tag: "蛋奶素",
+      image: "src/POTATO PICTURE-02.webp",
+      emoji: null,
+      temp: null,
+      soldOut: false
+    },
+    {
+      name: "潮汐花事",
+      nameJp: "鮪魚．鮭魚卵．薯泥．蛋．沙拉",
+      desc: "生活的起落，一如潮汐往返\n在海洋與薯泥的包容中，找回自己的節奏",
+      price: "NT$100",
+      tag: null,
+      image: "src/FISH PICTURE-03.webp",
+      emoji: null,
+      temp: null,
+      soldOut: false
+    }
+  ],
   dessert: [
     {
       name: "香橙巴斯克蛋糕",
@@ -226,28 +250,6 @@ const menuData = {
       price: "NT$60",
       tag: null,
       image: "src/lemon cake-01.webp",
-      emoji: null,
-      temp: null,
-      soldOut: false
-    },
-    {
-      name: "浮生花事",
-      nameJp: "薯泥．蛋．沙拉",
-      desc: "一天的忙碌過後，來口清爽無負擔的薯泥\n卸下防備，偷得浮生半日閒",
-      price: "NT$80",
-      tag: "蛋奶素",
-      image: "src/POTATO PICTURE-02.webp",
-      emoji: null,
-      temp: null,
-      soldOut: false
-    },
-    {
-      name: "潮汐花事",
-      nameJp: "鮪魚．鮭魚卵．薯泥．蛋．沙拉",
-      desc: "生活的起落，一如潮汐往返\n在海洋與薯泥的包容中，找回自己的節奏",
-      price: "NT$100",
-      tag: null,
-      image: "src/FISH PICTURE-03.webp",
       emoji: null,
       temp: null,
       soldOut: false
@@ -351,6 +353,7 @@ const tabs = [
   { key: "tea", label: "茶飲" },
   { key: "noncafe", label: "無咖啡因" },
   { key: "cocktail", label: "酒精飲品" },
+  { key: "light", label: "輕食" },
   { key: "dessert", label: "甜點" }
 ];
 
@@ -360,5 +363,6 @@ const sectionTitles = {
   tea: { en: "Tea", jp: "茶飲" },
   noncafe: { en: "Non-Caffeinated", jp: "無咖啡因飲品" },
   cocktail: { en: "Cocktail", jp: "酒精飲品" },
+  light: { en: "Light Meals", jp: "輕食" },
   dessert: { en: "Pâtisserie", jp: "手作．甜點" }
 };
